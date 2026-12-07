@@ -199,6 +199,16 @@ def main():
         m_ms += ms
     print(f"[CRAM Maze-Unique]       15x15 grid:   solved={m_ok}/10, avg_steps={m_steps/10:.1f}, avg_time={m_ms/10:.2f} ms")
 
+    # 1b. Maze-Hard (31x31 ~ 30x30 grid, 961 cells, 10 mazes)
+    mh_ok, mh_steps, mh_ms = 0, 0, 0.0
+    for _ in range(10):
+        maze_h = gen_maze(31, rng)
+        ok, st, ms = cram_solve_maze_torch(maze_h, device, max_iters=300)
+        mh_ok += int(ok)
+        mh_steps += st
+        mh_ms += ms
+    print(f"[CRAM Maze-Hard]         31x31 grid:   solved={mh_ok}/10, avg_steps={mh_steps/10:.1f}, avg_time={mh_ms/10:.2f} ms")
+
     # 2. N-Queens (N=8, 5 trials)
     W_q = torch.from_numpy(build_nqueens_W(8)).to(device)
     q_ok, q_steps, q_ms = 0, 0, 0.0
@@ -227,7 +237,7 @@ def main():
     # 4. Looped-TRM (Softmax) vs Looped-TensorSAT (SingletAttention), 16 reasoning loops
     print("-" * 78)
     print("16-Loop Reasoning Backbone Latency (TRM/HRM Softmax vs. TensorSAT SingletAttention):")
-    for n_tok in (256, 1024, 4096):
+    for n_tok in (256, 900, 1024, 4096):
         trm_ms, tsat_ms = bench_looped_backbones(device, seq_len=n_tok, loops=16)
         speedup = trm_ms / max(tsat_ms, 1e-6)
         print(f"  N={n_tok:4d} tokens (16 loops): Looped-TRM(Softmax)={trm_ms:7.2f} ms | Looped-TensorSAT={tsat_ms:6.2f} ms ({speedup:.2f}x faster)")
