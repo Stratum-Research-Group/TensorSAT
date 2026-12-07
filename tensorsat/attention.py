@@ -146,14 +146,14 @@ class SingletAttention(nn.Module):
             elif self.is_causal and N == 1:
                 token_kv = torch.einsum('bhnr,bhnd->bhnrd', K_s, V)
                 out_chunk = torch.einsum('bhnr,bhrd->bhnd', Q_s, prev_context) + torch.einsum('bhnr,bhnrd->bhnd', Q_s, token_kv)
-                pos_norm = math.sqrt(start_pos + 1) * math.sqrt(d)
-                out_global = (out_chunk.float() / pos_norm).to(out_chunk.dtype)
+                pos_norm_scalar = math.sqrt(start_pos + 1) * math.sqrt(d)
+                out_global = (out_chunk.float() / pos_norm_scalar).to(out_chunk.dtype)
             else:
                 new_kv = torch.einsum('bhnr,bhnd->bhrd', K_s, V)
                 out_chunk = torch.einsum('bhnr,bhrd->bhnd', Q_s, prev_context + new_kv)
                 total_seq_len = start_pos + N
-                pos_norm = math.sqrt(d * total_seq_len)
-                out_global = (out_chunk.float() / pos_norm).to(out_chunk.dtype)
+                pos_norm_scalar = math.sqrt(d * total_seq_len)
+                out_global = (out_chunk.float() / pos_norm_scalar).to(out_chunk.dtype)
 
             chunk_kv_context = torch.einsum('bhnr,bhnd->bhrd', K_s, V)
             kv_cache.update(K, V, chunk_kv_context)

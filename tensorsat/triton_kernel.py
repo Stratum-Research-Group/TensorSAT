@@ -3,6 +3,9 @@ Triton JIT GPU kernels for TensorSAT fused singlet low-rank projection.
 Fuses projection, scaling, and context accumulation directly into SRAM with IEEE precision.
 """
 
+import os
+os.environ.setdefault("TRITON_DEFAULT_FP_FUSION", "1")
+
 import torch
 import triton
 import triton.language as tl

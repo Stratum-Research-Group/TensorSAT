@@ -19,9 +19,9 @@ class IEEETensorContractor:
       - float64 (Double precision / IEEE 754)
       - complex128 (Double-precision complex)
     """
-    def __init__(self, n_bits: int, dtype: np.dtype = np.float64):
+    def __init__(self, n_bits: int, dtype: np.typing.DTypeLike = np.float64):
         self.n_bits = n_bits
-        self.dtype = dtype
+        self.dtype = np.dtype(dtype)
         self.dim = 1 << n_bits
         self.slices = self._precompute_slices()
 
@@ -36,7 +36,7 @@ class IEEETensorContractor:
                         for v in range(self.dim):
                             val = eval_slice_A(self.n_bits, i, x, y, u, v)
                             if val != 0:
-                                A[x, y, u, v] = self.dtype(val)
+                                A[x, y, u, v] = self.dtype.type(val)
             slices.append(A)
         return slices
 
@@ -68,9 +68,9 @@ class GridPoissonSolver:
     Fluid Dynamics (CFD) and Astrophysics in IEEE FP64 precision.
     Decomposes periodic boundary crossing loops into uncrossed parallel Laplacian channels.
     """
-    def __init__(self, grid_size: int, dtype: np.dtype = np.float64):
+    def __init__(self, grid_size: int, dtype: np.typing.DTypeLike = np.float64):
         self.grid_size = grid_size
-        self.dtype = dtype
+        self.dtype = np.dtype(dtype)
 
     def solve_uncrossed_step(self, rhs_rho: np.ndarray) -> np.ndarray:
         """
