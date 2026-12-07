@@ -2,7 +2,7 @@
 
 **To:** Benjamin Hoover (Prefrontal / CRAM)  
 **From:** Nicholas Charles Mynhardt (Stratum Research Group — `TensorSAT` & `TensorSAT-Rust`)  
-**Context:** Following our head-to-head CUDA benchmarks ([`benchmark_cram_vs_tensorsat.py`](../benchmark_cram_vs_tensorsat.py) and [`benchmark_competitors.py`](../benchmark_competitors.py)) comparing CRAM's Hopfield–Tank energy descent against looped Transformers (`TRM`/`HRM`) and `TensorSAT`.
+**Context:** Following our head-to-head CUDA benchmarks ([`benchmark_cram_vs_tensorsat.py`](../benchmark_cram_vs_tensorsat.py) and [`benchmark_reasoning_tasks.py`](../benchmark_reasoning_tasks.py)) comparing CRAM's Hopfield–Tank energy descent against looped Transformers (`TRM`/`HRM`) and `TensorSAT`.
 
 ---
 
@@ -54,7 +54,7 @@ Where dense pairwise Hopfield–Tank energies ($E(x) = \frac{1}{2} x^T W x$) hit
 # 4x4 & 9x9 Sudoku (CRAM energy descent) + TensorSAT exact #SAT & SingletAttention
 .venv/bin/python benchmark_cram_vs_tensorsat.py
 
-# Maze-Unique (15x15), Maze-Hard (31x31), N-Queens (N=8), Graph 3-COL,
-# and 16-loop Looped-TRM (Softmax) vs Looped-TensorSAT (N=256..4096)
-.venv/bin/python benchmark_competitors.py
+# Maze-Unique (15x15), Maze-Hard (31x31), N-Queens (N=8), Graph 3-COL, 9x9 Sudoku,
+# and side-by-side CRAM vs Looped-TRM (Softmax) vs Looped-TensorSAT
+.venv/bin/python benchmark_reasoning_tasks.py
 ```
